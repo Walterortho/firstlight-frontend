@@ -46,12 +46,45 @@
             <strong class="text-warning">Admin User</strong>
         </a>
         <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
-            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#changePinModal">Profile</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="#" onclick="adminLogout(); return false;">Sign out</a></li>
         </ul>
     </div>
 </nav>
+
+<!-- =================== CHANGE PIN MODAL =================== -->
+<div class="modal fade" id="changePinModal" tabindex="-1" aria-labelledby="changePinModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="changePinModalLabel">Change Admin PIN</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="changePinForm">
+        <div class="modal-body">
+          <div id="changePinAlert" class="alert d-none" role="alert"></div>
+          <div class="mb-3">
+            <label for="currentPin" class="form-label">Current PIN</label>
+            <input type="password" class="form-control" id="currentPin" required>
+          </div>
+          <div class="mb-3">
+            <label for="newPin" class="form-label">New PIN</label>
+            <input type="password" class="form-control" id="newPin" minlength="4" required>
+          </div>
+          <div class="mb-3">
+            <label for="confirmNewPin" class="form-label">Confirm New PIN</label>
+            <input type="password" class="form-control" id="confirmNewPin" minlength="4" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-warning" id="changePinSubmitBtn">Update PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 
 <div id="main-content">
     <div class="p-4">
@@ -226,7 +259,7 @@ const adminLogout = () => {
 };
 // ==========================================================
 // --- GLOBAL CONSTANTS ---
-const API_BASE_URL = 'https://firstlight-backend-x6cf.onrender.com'; // <<< Check this URL
+const API_BASE_URL = 'https://FirstLight-backend.onrender.com'; // <<< Check this URL
 
 const GLOBAL_TERMINALS = [
     { name: "JFK International Airport", location: "New York, USA" },
@@ -674,6 +707,55 @@ document.addEventListener("DOMContentLoaded", () => {
     loadTerminals();
     const printBtn = document.getElementById("printReceiptBtn");
     if (printBtn) printBtn.onclick = handlePrint;
+
+    // --- CHANGE ADMIN PIN ---
+    const changePinForm = document.getElementById("changePinForm");
+    if (changePinForm) {
+        changePinForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const currentPin = document.getElementById("currentPin").value;
+            const newPin = document.getElementById("newPin").value;
+            const confirmNewPin = document.getElementById("confirmNewPin").value;
+            const alertBox = document.getElementById("changePinAlert");
+            const submitBtn = document.getElementById("changePinSubmitBtn");
+
+            alertBox.classList.add("d-none");
+
+            if (newPin !== confirmNewPin) {
+                alertBox.textContent = "New PIN and confirmation do not match.";
+                alertBox.className = "alert alert-danger";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Updating...";
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/admin/change-pin`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ currentPin, newPin })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    alertBox.textContent = "PIN updated successfully.";
+                    alertBox.className = "alert alert-success";
+                    changePinForm.reset();
+                } else {
+                    alertBox.textContent = data.message || "Failed to update PIN.";
+                    alertBox.className = "alert alert-danger";
+                }
+            } catch (err) {
+                alertBox.textContent = "Network error. Please try again.";
+                alertBox.className = "alert alert-danger";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Update PIN";
+            }
+        });
+    }
 
     // Sidebar Toggle Logic for Mobile
 const sidebarToggle = document.getElementById('sidebarToggle');
