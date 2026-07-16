@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FirstLight Logistics</title>
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+ <!-- =================== TOP CONTACT BAR =================== -->
+<section class="top-contact-bar py-2 d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <!-- Left: Email & Address -->
+    <div class="contact-info d-flex align-items-center gap-4">
+      <div class="email d-flex align-items-center gap-2">
+        <i class="bi bi-envelope-fill"></i>
+        <a href="mailto:support@firstlightlogistics.online" class="text-light">support@firstlightlogistics.online</a>
+      </div>
+      <div class="address d-flex align-items-center gap-2">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span>123 Main Street Springfield, IL 62701 United States</span>
+      </div>
+    </div>
+
+    <!-- Right: Social Media -->
+    <div class="social-links d-flex align-items-center gap-3">
+      <span class="text-light">Follow us:</span>
+      <a href="#" class="text-light"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-twitter"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-x"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PRELOADER =================== -->
+<div id="preloader">
+  <div class="loader"></div>
+</div>
+
+<!-- =================== NAVBAR =================== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html#home">
+      <img src="images/logo.png" alt="FirstLight Logistics" width="150">
+    </a>
+
+    <!-- Hamburger toggle for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link" href="index.html#home">Home</a>
+        </li>
+
+        <!-- About Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#about" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            About
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+            <li><a class="dropdown-item" href="index.html#about-us">About Us</a></li>
+            <li><a class="dropdown-item" href="index.html#faqs">FAQs</a></li>
+          </ul>
+        </li>
+
+        <!-- Services Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#services" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="services.html#cargo">Cargo Transportation</a></li>
+            <li><a class="dropdown-item" href="services.html#airfreight">Air Freight</a></li>
+            <li><a class="dropdown-item" href="services.html#oceanfreight">Ocean Freight</a></li>
+            <li><a class="dropdown-item" href="services.html#packaging">Packaging & Storage</a></li>
+          </ul>
+        </li>
+
+        <!-- Tracking Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#tracking" id="trackingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Tracking
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="trackingDropdown">
+            <li><a class="dropdown-item" href="index.html#track-order">Track Your Order</a></li>
+          </ul>
+        </li>
+
+        <!-- Contact -->
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html#">Contact Us</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="contact-hero py-5 bg-light border-bottom">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold text-dark mb-2">Global Logistics Support, One Click Away</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">
+            Whether you require a detailed quote, need support on a current shipment, or wish to explore a new partnership, the FirstLight team is ready to connect. Your success is our destination.
+        </p>
+    </div>
+</section>
+
+
+
+<section class="contact-form-section py-5">
+    <div class="container">
+        <div class="row g-5">
+           
+            <div class="col-lg-7">
+                <h3 class="mb-4 text-warning fw-bold">Send Us a Direct Inquiry</h3>
+                <p class="text-muted mb-4">
+                    Our specialists review every message for priority. Fill out the details below, and receive a dedicated response within 24 business hours.
+                </p>
+               
+                <form id="contactForm" action="[YOUR_NODEJS_ENDPOINT]" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control form-control-lg" name="name" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control form-control-lg" name="email" placeholder="Your Email Address" required>
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="form-control form-control-lg" name="subject" placeholder="Shipment ID or Subject Line" required>
+                        </div>
+                        <div class="col-12">
+                            <select class="form-select form-select-lg" name="type" required>
+                                <option selected disabled value="">Select Inquiry Type</option>
+                                <option value="quote">Request a New Quote (Sales)</option>
+                                <option value="support">Existing Tracking/Support</option>
+                                <option value="general">General Inquiry / Partnership</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <textarea class="form-control" name="message" rows="6" placeholder="Your detailed message or query..." required></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg w-100 shadow-sm">
+                                <i class="bi bi-send-fill me-2"></i> Submit Inquiry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                </div>
+
+            <div class="col-lg-5">
+                <div class="p-4 bg-light rounded-4 shadow-sm h-100">
+                    <h4 class="mb-4 text-dark fw-bold border-bottom pb-2">Direct Lines & Accessibility</h4>
+                   
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-wallet-fill fs-3 me-3 text-warning"></i>
+                        <div>
+                            <p class="mb-0 fw-bold">Sales & Custom Quotes</p>
+                            <a href="tel:+18005550123" class="text-decoration-none text-dark">+1 (800) 555-0123</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-life-preserver fs-3 me-3 text-warning"></i>
+                        <div>
+                            <p class="mb-0 fw-bold">24/7 Logistics Support</p>
+                            <a  href="mailto:support@firstlightlogistics.online" class="text-decoration-none text-dark">support@firstlightlogistics.online</a>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-5 mb-3 text-dark fw-bold">Operational Schedule</h5>
+                    <ul class="list-unstyled">
+                        <li class="d-flex justify-content-between mb-2">
+                            <span><i class="bi bi-briefcase me-2 text-primary"></i>Business Office:</span>
+                            <span class="fw-medium">Mon - Fri (8:00 - 5:00 CST)</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span><i class="bi bi-globe me-2 text-primary"></i>Global Operations:</span>
+                            <span class="fw-medium text-success">24 Hours / 7 Days</span>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="map-section pb-5 pt-3 bg-white">
+    <div class="container">
+        <h3 class="text-center mb-4 text-warning fw-bold">Our Global Headquarters</h3>
+        <p class="text-center text-muted mb-4">
+            Visit us at our central office or confirm your shipment pickup location.
+        </p>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="map-container shadow-lg rounded-3 overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3056.892095901614!2d-89.6548598846174!3d39.7810770794473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88732f74112e75e1%3A0xf639a039d93683f!2s123%20Main%20St%2C%20Springfield%2C%20IL%2062701%2C%20USA!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- =================== TOP FOOTER =================== -->
+<div class="footer-top py-5">
+  <div class="container footer-container">
+
+    <!-- Logo + Social -->
+    <div class="footer-block footer-logo">
+      <a href="#home"><img src="images/logo.png" alt="FirstLight Logistics" width="150"></a>
+      <p>We offer the industry’s most skilled team and superior technology.</p>
+      <div class="footer-social d-flex gap-3">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-x"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-block footer-links-block">
+      <h5 class="footer-title">Quick Links</h5>
+      <ul class="footer-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about-us">About Us</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#home">Tracking</a></li>
+        <li><a href="services.html#cargo">Cargo Transportation</a></li>
+        <li><a href="services.html#airfreight">Air Freight</a></li>
+        <li><a href="services.html#oceanfreight">Ocean Freight</a></li>
+        <li><a href="services.html#packaging">Packaging & Storage</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-block footer-contact-block">
+      <h5 class="footer-title">Contact</h5>
+      <ul class="footer-contact">
+        <li><i  href="mailto:support@firstlightlogistics.online" class="bi bi-envelope"></i> support@firstlightlogistics.online</li>
+        <li><i class="bi bi-geo-alt"></i>123 Main Street Springfield, IL 62701 United States</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- =================== BOTTOM FOOTER =================== -->
+<footer class="footer-bottom py-3">
+  <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center">
+    <!-- Copyright -->
+    <p class="mb-2 mb-lg-0">&copy; 2025 FirstLight Logistics. All rights reserved.</p>
+
+    <!-- Card Image -->
+    <div class="footer-card">
+      <img src="images/card_img.png" alt="Payment Methods" class="img-fluid">
+    </div>
+  </div>
+</footer>
+
+ <!-- JS Bootstrap & chatbot -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/contact.js"></script>
+ </body>
+</html>

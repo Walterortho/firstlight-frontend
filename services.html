@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FirstLight Logistics</title>
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/services.css">
+</head>
+<body>
+
+ <!-- =================== TOP CONTACT BAR =================== -->
+<section class="top-contact-bar py-2 d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <!-- Left: Email & Address -->
+    <div class="contact-info d-flex align-items-center gap-4">
+      <div class="email d-flex align-items-center gap-2">
+        <i class="bi bi-envelope-fill"></i>
+        <a href="mailto:support@firstlightlogistics.online" class="text-light">support@firstlightlogistics.online</a>
+      </div>
+      <div class="address d-flex align-items-center gap-2">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span>123 Main Street Springfield, IL 62701 United States</span>
+      </div>
+    </div>
+
+    <!-- Right: Social Media -->
+    <div class="social-links d-flex align-items-center gap-3">
+      <span class="text-light">Follow us:</span>
+      <a href="#" class="text-light"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-twitter"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-x"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PRELOADER =================== -->
+<div id="preloader">
+  <div class="loader"></div>
+</div>
+
+<!-- =================== NAVBAR =================== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html#home">
+      <img src="images/logo.png" alt="FirstLight Logistics" width="150">
+    </a>
+
+    <!-- Hamburger toggle for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link" href="index.html#home">Home</a>
+        </li>
+
+        <!-- About Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#about" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            About
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+            <li><a class="dropdown-item" href="index.html#about-us">About Us</a></li>
+            <li><a class="dropdown-item" href="index.html#faqs">FAQs</a></li>
+          </ul>
+        </li>
+
+        <!-- Services Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#services" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="#cargo">Cargo Transportation</a></li>
+            <li><a class="dropdown-item" href="#airfreight">Air Freight</a></li>
+            <li><a class="dropdown-item" href="#oceanfreight">Ocean Freight</a></li>
+            <li><a class="dropdown-item" href="#packaging">Packaging & Storage</a></li>
+          </ul>
+        </li>
+
+        <!-- Tracking Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#tracking" id="trackingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Tracking
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="trackingDropdown">
+            <li><a class="dropdown-item" href="index.html#track-order">Track Your Order</a></li>
+          </ul>
+        </li>
+
+        <!-- Contact -->
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html#">Contact Us</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!----HERO SECTION----->
+<section class="services-hero d-flex align-items-center" id="services-hero-top">
+    <div class="container services-hero-content position-relative">
+        <h1 class="services-title text-start text-white">Services</h1>
+    </div>
+</section>
+
+<!-----SERVICES LIST SECTION----->
+
+<section class="services-highlight-section py-5" id="specialist-services">
+  <div class="container text-center">
+
+    <h2 class="section-title mb-5 text-center">Specialist Logistics Services</h2>
+
+    <div class="row justify-content-center g-4">
+
+      <div class="col-lg-3 col-md-6 col-12">
+        <a href="#cargo" class="highlight-box service-link position-relative overflow-hidden rounded-4 text-decoration-none">
+          <img src="images/cargo-transportation.jpg" alt="Cargo Transportation" class="img-fluid">
+          <div class="icon-circle">
+            <i class="bi bi-truck-flatbed"></i>
+          </div>
+          <div class="highlight-text">
+            <h5 class="service-title">Cargo Transportation</h5>
+            <p>
+              The backbone of regional supply chains. We offer comprehensive ground and rail freight solutions for bulk shipments, emphasizing cost-efficiency, flexibility (FTL/LTL), and continuous real-time visibility across all terminals and roadways.
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12">
+        <a href="#airfreight" class="highlight-box service-link position-relative overflow-hidden rounded-4 text-decoration-none">
+          <img src="images/air-freight.jpg" alt="Air Freight" class="img-fluid">
+          <div class="icon-circle">
+            <i class="bi bi-rocket-takeoff"></i>
+          </div>
+          <div class="highlight-text p-3">
+            <h5 class="service-title">Air Freight</h5>
+            <p>
+              The solution for speed and urgency. Our premium service guarantees fast delivery for urgent, perishable, and high-value cargo. We ensure minimal transit time and utilize dedicated air cargo management to significantly mitigate risk and meet critical deadlines.
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12">
+        <a href="#oceanfreight" class="highlight-box service-link position-relative overflow-hidden rounded-4 text-decoration-none">
+          <img src="images/sea-freight.jpg" alt="Ocean Freight" class="img-fluid">
+          <div class="icon-circle">
+            <i class="bi bi-anchor-fill"></i>
+          </div>
+          <div class="highlight-text p-3">
+            <h5 class="service-title">Ocean Freight</h5>
+            <p>
+              The most efficient route for global scale. We manage FCL/LCL container shipping for large-scale international trade. Our expertise ensures low cost per unit volume, maximum capacity, and seamless handling of complex international customs and port documentation.
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-12">
+        <a href="#packaging" class="highlight-box service-link position-relative overflow-hidden rounded-4 text-decoration-none">
+          <img src="images/global-shipping.png" alt="Packaging & Storage" class="img-fluid">
+          <div class="icon-circle">
+            <i class="bi bi-boxes"></i>
+          </div>
+          <div class="highlight-text p-3">
+            <h5 class="service-title">Packaging & Storage</h5>
+            <p>
+              Protection, organization, and inventory control. We provide specialized packaging to prevent damage and offer secure warehousing with pick-and-pack fulfillment. This ensures your goods are protected, managed, and optimized for rapid dispatch from origin to destination.
+            </p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- =================== TOP FOOTER =================== -->
+<div class="footer-top py-5">
+  <div class="container footer-container">
+
+    <!-- Logo + Social -->
+    <div class="footer-block footer-logo">
+      <a href="#home"><img src="images/logo.png" alt="FirstLight Logistics" width="150"></a>
+      <p>Cargo that moves on schedule, tracked from pickup to final mile.</p>
+      <div class="footer-social d-flex gap-3">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-x"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-block footer-links-block">
+      <h5 class="footer-title">Quick Links</h5>
+      <ul class="footer-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about-us">About Us</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#home">Tracking</a></li>
+        <li><a href="services.html#cargo">Cargo Transportation</a></li>
+        <li><a href="services.html#airfreight">Air Freight</a></li>
+        <li><a href="services.html#oceanfreight">Ocean Freight</a></li>
+        <li><a href="services.html#packaging">Packaging & Storage</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-block footer-contact-block">
+      <h5 class="footer-title">Contact</h5>
+      <ul class="footer-contact">
+        <li><i  href="mailto:support@firstlightlogistics.online" class="bi bi-envelope"></i> support@firstlightlogistics.online</li>
+        <li><i class="bi bi-geo-alt"></i>123 Main Street Springfield, IL 62701 United States</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- =================== BOTTOM FOOTER =================== -->
+<footer class="footer-bottom py-3">
+  <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center">
+    <!-- Copyright -->
+    <p class="mb-2 mb-lg-0">&copy; 2025 FirstLight Logistics. All rights reserved.</p>
+
+    <!-- Card Image -->
+    <div class="footer-card">
+      <img src="images/card_img.png" alt="Payment Methods" class="img-fluid">
+    </div>
+  </div>
+</footer>
+
+<!-- JS Bootstrap & chatbot -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/services.js"></script>
+ </body>
+</html>

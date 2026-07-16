@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FirstLight Logistics</title>
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+ <!-- =================== TOP CONTACT BAR =================== -->
+<section class="top-contact-bar py-2 d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <!-- Left: Email & Address -->
+    <div class="contact-info d-flex align-items-center gap-4">
+      <div class="email d-flex align-items-center gap-2">
+        <i class="bi bi-envelope-fill"></i>
+        <a href="mailto:support@firstlightlogistics.online" class="text-light">support@firstlightlogistics.online</a>
+      </div>
+      <div class="address d-flex align-items-center gap-2">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span>123 Main Street Springfield, IL 62701 United States</span>
+      </div>
+    </div>
+
+    <!-- Right: Social Media -->
+    <div class="social-links d-flex align-items-center gap-3">
+      <span class="text-light">Follow us:</span>
+      <a href="#" class="text-light"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-twitter"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="text-light"><i class="bi bi-x"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PRELOADER =================== -->
+<div id="preloader">
+  <div class="loader"></div>
+</div>
+
+<!-- =================== NAVBAR =================== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="#home">
+      <img src="images/logo.png" alt="FirstLight Logistics" width="150">
+    </a>
+
+    <!-- Hamburger toggle for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link" href="#home">Home</a>
+        </li>
+
+        <!-- About Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#about" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            About
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+            <li><a class="dropdown-item" href="#about-us">About Us</a></li>
+            <li><a class="dropdown-item" href="#faqs">FAQs</a></li>
+          </ul>
+        </li>
+
+        <!-- Services Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#services" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="services.html#cargo">Cargo Transportation</a></li>
+            <li><a class="dropdown-item" href="services.html#airfreight">Air Freight</a></li>
+            <li><a class="dropdown-item" href="services.html#oceanfreight">Ocean Freight</a></li>
+            <li><a class="dropdown-item" href="services.html#packaging">Packaging & Storage</a></li>
+          </ul>
+        </li>
+
+        <!-- Tracking Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#tracking" id="trackingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Tracking
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="trackingDropdown">
+            <li><a class="dropdown-item" href="#track-order">Track Your Order</a></li>
+          </ul>
+        </li>
+
+        <!-- Contact -->
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html#contact">Contact Us</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- =================== HERO SECTION =================== -->
+<section class="hero-section d-flex align-items-center justify-content-center text-center text-white" id="home">
+  <div class="overlay"></div>
+  <div class="container hero-content position-relative">
+    <h5 class="welcome-text mb-2">Welcome to</h5>
+    <h1 class="hero-title mb-4">FirstLight <span>Logistics</span></h1>
+    <h5 class="hero-tagline mb-5">Delivering Beyond Expectations.</h5>
+
+    <div class="tracking-box mx-auto p-3 p-md-4">
+      <form id="quickTrackForm" class="d-flex flex-column flex-md-row align-items-center gap-2">
+        <input type="text" id="trackingInput" class="form-control form-control-lg" placeholder="Enter your Tracking ID" required>
+        <button type="submit" class="btn btn-warning btn-lg fw-semibold text-dark px-4">Track</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="trackingResultsSection" class="container py-5" style="display: none;">
+    <button id="closeTrackingBtn" class="btn btn-sm btn-outline-secondary mt-3 float-end" style="display:none;">
+    &times; Close Tracking
+</button>
+    <h2 class="text-center text-primary mb-4 fw-bold">Shipment Status</h2>
+    <div id="trackingResultContainer">
+        </div>
+</section>
+
+
+
+<!-- =================== WHO WE ARE SECTION =================== -->
+
+<section class="who-we-are-section py-5 position-relative" id="about">
+  <!-- Background map image -->
+  <div class="who-bg"></div>
+
+  <!-- Top 5 boxes -->
+  <div class="container top-boxes d-flex justify-content-center flex-wrap">
+    <div class="service-box">
+      <i class="bi bi-truck"></i>
+      <p>SEA FREIGHT</p>
+    </div>
+    <div class="service-box">
+      <i class="bi bi-airplane"></i>
+      <p>AIR FREIGHT</p>
+    </div>
+    <div class="service-box">
+      <i class="bi bi-shield-check"></i>
+      <p>INSURANCE</p>
+    </div>
+    <div class="service-box">
+      <i class="bi bi-box-seam"></i>
+      <p>WAREHOUSING</p>
+    </div>
+    <div class="service-box">
+      <i class="bi bi-arrow-right-circle"></i>
+      <p>FORWARDING</p>
+    </div>
+  </div>
+
+  <!-- Main Who We Are box -->
+  <div class="container who-main-box mt-5 d-flex flex-lg-row flex-column align-items-center justify-content-center">
+    <!-- Forklift image -->
+    <div class="who-img mb-4 mb-lg-0 me-lg-4">
+      <img src="images/who-we-are.png" alt="Forklift" class="img-fluid">
+    </div>
+
+    <!-- Text + button -->
+    <div class="who-text text-center text-lg-start">
+      <h2 class="who-title">Who We Are</h2>
+      <p>At FirstLight Logistics, every shipment moves with the same urgency as the first delivery of the day. We pair hands-on freight expertise with round-the-clock visibility, turning complex routes — local or international — into straightforward, dependable journeys for your cargo.</p>
+      <a href="#about-us" class="btn btn-warning">About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== ABOUT US SECTION =================== -->
+<section class="about-section py-5" id="about-us">
+  <div class="container text-center">
+
+    <!-- Title -->
+    <h2 class="section-title mb-3">About FirstLight Logistics</h2>
+
+    <!-- Short about us write-up -->
+    <p class="section-desc mb-5">
+      FirstLight Logistics was built on one idea: the earliest movers win. We plan every route, every handoff, and every mile with precision, so your business never has to wait on us to keep moving.
+    </p>
+
+    <!-- Highlights Boxes -->
+    <div class="row justify-content-center g-4">
+      <!-- Fast Delivery -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="highlight-box position-relative overflow-hidden rounded-4">
+          <img src="images/fast-delivery.png" alt="Fast Delivery" class="img-fluid">
+          <div class="icon-circle">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <div class="highlight-text">
+            <h5>Fast Delivery</h5>
+            <p>
+              Every hour counts once cargo is on the move. Our dispatch team plots the shortest reliable route, tracks it in real time, and flags priority shipments the moment they leave the dock — so your goods arrive on schedule, not just eventually.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24/7 Support -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="highlight-box position-relative overflow-hidden rounded-4">
+          <img src="images/support.png" alt="24/7 Support" class="img-fluid">
+          <div class="icon-circle">
+            <i class="bi bi-telephone-fill"></i>
+          </div>
+          <div class="highlight-text p-3">
+            <h5>24/7 Support</h5>
+            <p>
+              Questions don't wait for business hours, and neither do we. Whether it's a tracking update at 2am or an urgent rerouting request, our support desk is staffed around the clock to keep you informed and your shipment moving.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Shipping -->
+      <div class="col-lg-4 col-md-6 col-12">
+        <div class="highlight-box position-relative overflow-hidden rounded-4">
+          <img src="images/global-shipping.png" alt="Worldwide Shipping" class="img-fluid">
+          <div class="icon-circle">
+            <i class="bi bi-globe2"></i>
+          </div>
+          <div class="highlight-text p-3">
+            <h5>Global Reach</h5>
+            <p>
+              From regional depots to international ports, FirstLight's network spans the routes that matter. We handle the customs paperwork, the port handoffs, and the cross-border logistics — you just tell us the destination.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =================== TOP REVIEWS SECTION =================== -->
+<section class="top-reviews-section position-relative text-white" id="reviews">
+  <div class="overlay"></div>
+  <div class="container py-5">
+    <!-- Section header -->
+    <div class="section-header mb-5">
+      <h5 class="sub-title">Happy Customers</h5>
+      <h2 class="section-title">Our Top Reviews</h2>
+    </div>
+
+    <!-- Carousel -->
+    <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="review-card d-flex align-items-start gap-3 p-4 bg-dark rounded shadow">
+            <img src="images/customer1.jpg" alt="Customer 1" class="customer-img rounded-circle">
+            <div class="review-content">
+              <p class="review-quote">"We've moved three years of seasonal inventory through FirstLight without a single missed deadline. Their dispatch team lets us know before we even have to ask."</p>
+              <h5 class="customer-name">Tunde Bakare</h5>
+              <p class="customer-position">Procurement Lead, Meridian Retail Group</p>
+              <div class="review-stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="review-card d-flex align-items-start gap-3 p-4 bg-dark rounded shadow">
+            <img src="images/customer2.jpg" alt="Customer 2" class="customer-img rounded-circle">
+            <div class="review-content">
+              <p class="review-quote">"Air freight with FirstLight cut our lead times almost in half. The tracking dashboard alone was worth the switch."</p>
+              <h5 class="customer-name">Priya Nandan</h5>
+              <p class="customer-position">Supply Chain Manager, Nandan Textiles</p>
+              <div class="review-stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="review-card d-flex align-items-start gap-3 p-4 bg-dark rounded shadow">
+            <img src="images/customer3.jpg" alt="Customer 3" class="customer-img rounded-circle">
+            <div class="review-content">
+              <p class="review-quote">"Our fragile equipment arrived without a scratch. Their packaging team clearly knows what they're doing."</p>
+              <h5 class="customer-name">Carlos Medina</h5>
+              <p class="customer-position">Operations Director, Medina Industrial</p>
+              <div class="review-stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item">
+          <div class="review-card d-flex align-items-start gap-3 p-4 bg-dark rounded shadow">
+            <img src="images/customer4.jpg" alt="Customer 4" class="customer-img rounded-circle">
+            <div class="review-content">
+              <p class="review-quote">"Fast pickup, faster delivery, and a support line that actually answers. That's rare in this industry."</p>
+              <h5 class="customer-name">Grace Effiong</h5>
+              <p class="customer-position">Founder, Effiong & Co.</p>
+              <div class="review-stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="carousel-item">
+          <div class="review-card d-flex align-items-start gap-3 p-4 bg-dark rounded shadow">
+            <img src="images/customer5.jpg" alt="Customer 5" class="customer-img rounded-circle">
+            <div class="review-content">
+              <p class="review-quote">"We ship internationally every week, and FirstLight has never once left us guessing where a container is."</p>
+              <h5 class="customer-name">Daniel Osei</h5>
+              <p class="customer-position">Logistics Coordinator, Osei Trading Company</p>
+              <div class="review-stars">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== OUR SERVICES =================== -->
+<section class="services-section py-5" id="services">
+  <div class="container text-center position-relative">
+    <h2 class="section-title mb-5">Our Services</h2>
+
+    <div class="services-container d-flex flex-wrap justify-content-center gap-4">
+
+      <!-- Cargo Transportation -->
+      <div class="service-item">
+        <div class="service-icon">
+          <i class="bi bi-truck"></i>
+        </div>
+        <h5>Cargo Transportation</h5>
+        <p>Ground and rail freight for the everyday backbone of your supply chain — full truckload or partial, with live visibility from pickup to final mile.</p>
+      </div>
+
+      <!-- Air Freight -->
+      <div class="service-item">
+        <div class="service-icon">
+          <i class="bi bi-airplane"></i>
+        </div>
+        <h5>Air Freight</h5>
+        <p>When a deadline can't move, we do. Priority air freight built for urgent, high-value, and time-sensitive cargo, with dedicated handling every step of the way.</p>
+      </div>
+
+      <!-- Ocean Freight -->
+      <div class="service-item">
+        <div class="service-icon">
+          <i class="bi bi-boat"></i>
+        </div>
+        <h5>Ocean Freight</h5>
+        <p>FCL and LCL container shipping for large-scale trade, backed by customs and port documentation expertise so nothing sits idle at the dock.</p>
+      </div>
+
+      <!-- Packaging & Storage -->
+      <div class="service-item">
+        <div class="service-icon">
+          <i class="bi bi-box-seam"></i>
+        </div>
+        <h5>Packaging & Storage</h5>
+        <p>Purpose-built packaging and secure warehousing that keeps your inventory organized and ready for rapid dispatch whenever you need it.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!--- === FORKLIFT SECTION ====-->
+<section class="tracking-section py-5" id="tracking-services">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Text Left -->
+      <div class="col-lg-6 text-left mb-4 mb-lg-0">
+        <h2 class="tracking-title">Know Where Your Cargo Is, Always</h2>
+        <p class="tracking-desc">
+          No more guessing games. Our live tracking gives you a real-time view of every shipment's journey, backed by a handling team that treats your cargo like it's already spoken for.
+        </p>
+      </div>
+
+      <!-- Image Right -->
+      <div class="col-lg-6 text-center">
+        <div class="tracking-img-box">
+          <img src="images/forklift.png" alt="Forklift Carrying Container" class="img-fluid">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================== FAQs SECTION =================== -->
+<section class="faqs-section py-5" id="faqs">
+  <div class="container">
+    <!-- Title -->
+    <div class="text-center mb-4">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-desc">Answers to the most common questions about our logistics services.</p>
+    </div>
+
+    <!-- Accordion -->
+    <div class="accordion" id="faqAccordion">
+      <!-- FAQ Item 1 -->
+      <div class="accordion-item mb-3">
+        <h2 class="accordion-header" id="faqHeading1">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="false" aria-controls="faqCollapse1">
+            How fast is FirstLight Logistics delivery?
+          </button>
+        </h2>
+        <div id="faqCollapse1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Delivery speed depends on the service you choose — same-day and next-day options are available for urgent cargo, alongside standard worldwide shipping for everything else.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="accordion-item mb-3">
+        <h2 class="accordion-header" id="faqHeading2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+            Can I track my shipment in real-time?
+          </button>
+        </h2>
+        <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes. Enter your tracking ID any time and see exactly where your shipment is, updated live, 24 hours a day.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="accordion-item mb-3">
+        <h2 class="accordion-header" id="faqHeading3">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+            What shipping options do you provide?
+          </button>
+        </h2>
+        <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Sea freight, air freight, ground cargo transportation, packaging, and warehousing — whatever combination your shipment needs, we can put together.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 4 -->
+      <div class="accordion-item mb-3">
+        <h2 class="accordion-header" id="faqHeading4">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+            Are your services available worldwide?
+          </button>
+        </h2>
+        <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes. FirstLight operates across multiple countries and continues expanding its network, so wherever your cargo needs to go, we can usually get it there.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 5 -->
+      <div class="accordion-item mb-3">
+        <h2 class="accordion-header" id="faqHeading5">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+            How can I contact customer support?
+          </button>
+        </h2>
+        <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Our support team is reachable by phone, email, or live chat around the clock — details are in the top bar and the contact section below.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter-section py-5">
+  <div class="container">
+    <!-- Top images row -->
+    <div class="row g-3 text-center mb-4 newsletter-images">
+      <div class="col-6 col-md"><img src="images/news1.png" alt="news1" class="img-fluid rounded"></div>
+      <div class="col-6 col-md"><img src="images/news2.png" alt="news2" class="img-fluid rounded"></div>
+      <div class="col-6 col-md"><img src="images/news3.png" alt="news3" class="img-fluid rounded"></div>
+      <div class="col-6 col-md"><img src="images/news4.png" alt="news4" class="img-fluid rounded"></div>
+      <div class="col-6 col-md"><img src="images/news5.png" alt="news5" class="img-fluid rounded"></div>
+    </div>
+
+    <!-- Newsletter form -->
+    <div class="newsletter-box mx-auto p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-3 mb-lg-0 text-center text-lg-start">
+          <h3 class="newsletter-title text-warning mb-2">Stay in the Loop</h3>
+          <p class="newsletter-text text-white mb-0">Get shipping tips, service updates, and the occasional offer from FirstLight Logistics — no spam, just useful stuff.</p>
+        </div>
+        <div class="col-lg-6">
+          <form id="newsletterForm" class="d-flex">
+            <input type="email" id="emailInput" class="form-control me-2" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-warning fw-bold">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup message -->
+  <div id="thankYouPopup" class="thank-you-popup">✅ Thank you for subscribing!</div>
+</section>
+
+<!-- =================== TOP FOOTER =================== -->
+<div class="footer-top py-5">
+  <div class="container footer-container">
+
+    <!-- Logo + Social -->
+    <div class="footer-block footer-logo">
+      <a href="#home"><img src="images/logo.png" alt="FirstLight Logistics" width="150"></a>
+      <p>Cargo that moves on schedule, tracked from pickup to final mile.</p>
+      <div class="footer-social d-flex gap-3">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-x"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-block footer-links-block">
+      <h5 class="footer-title">Quick Links</h5>
+      <ul class="footer-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about-us">About Us</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#home">Tracking</a></li>
+        <li><a href="services.html#cargo">Cargo Transportation</a></li>
+        <li><a href="services.html#airfreight">Air Freight</a></li>
+        <li><a href="services.html#oceanfreight">Ocean Freight</a></li>
+        <li><a href="services.html#packaging">Packaging & Storage</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-block footer-contact-block">
+      <h5 class="footer-title">Contact</h5>
+      <ul class="footer-contact">
+        <li><i  href="mailto:support@firstlightlogistics.online" class="bi bi-envelope"></i> support@firstlightlogistics.online</li>
+        <li><i class="bi bi-geo-alt"></i>123 Main Street Springfield, IL 62701 United States</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- =================== BOTTOM FOOTER =================== -->
+<footer class="footer-bottom py-3">
+  <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center">
+    <!-- Copyright -->
+    <p class="mb-2 mb-lg-0">&copy; 2025 FirstLight Logistics. All rights reserved.</p>
+
+    <!-- Card Image -->
+    <div class="footer-card">
+      <img src="images/card_img.png" alt="Payment Methods" class="img-fluid">
+    </div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<div id="chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+    <style>
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+        #chat-toggle-btn.pulse-yellow {
+            background-color: #4CB944; /* Brand green */
+            border-color: #4CB944;
+            animation: bounce 2s infinite 3s; /* Bounce after 3s delay */
+        }
+        #chat-toggle-btn:hover {
+            background-color: #3D9636; /* Darker green on hover */
+            border-color: #3D9636;
+        }
+        .chat-header-yellow {
+            background: #4CB944 !important; /* Brand green header */
+            color: #fff !important; /* White text for contrast */
+        }
+    </style>
+   
+    <button id="chat-toggle-btn" class="btn rounded-circle pulse-yellow" style="width: 60px; height: 60px; font-size: 24px;">💬</button>
+
+    <div id="chat-window" style="
+        display: none;
+        position: absolute;
+        bottom: 70px;
+        right: 0;
+        width: 300px;
+        height: 400px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: none;
+        flex-direction: column;
+    ">
+        <div class="chat-header-yellow" style="padding: 10px; border-top-left-radius: 8px; border-top-right-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+            <h5 style="margin: 0; font-size: 16px;">Live Support</h5>
+            <button id="chat-close-btn" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">&times;</button>
+        </div>
+        <div id="messages-container" style="flex-grow: 1; padding: 10px; overflow-y: auto; background: #f9f9f9;">
+            </div>
+        <div style="padding: 10px; border-top: 1px solid #eee;">
+            <input type="text" id="chat-input" class="form-control" placeholder="Type a message..." style="margin-bottom: 5px;">
+            <button id="chat-send-btn" class="btn btn-warning w-100">Send</button>
+        </div>
+    </div>
+</div>
+
+  <!-- JS Bootstrap & chatbot -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+<script>
+// --- GLOBAL CHAT SETUP ---
+const API_BASE_URL = 'https://FirstLight-backend.onrender.com'; // <<< UPDATE THIS FOR DEPLOYMENT
+
+// Function to generate a unique ID (UUID style)
+const generateSessionId = () => {
+    return 'user_' + Date.now().toString(36) + Math.random().toString(36).substring(2, 9);
+};
+
+// Get or create the unique session ID for history
+let sessionId = localStorage.getItem('chatSessionId');
+if (!sessionId) {
+    sessionId = generateSessionId();
+    localStorage.setItem('chatSessionId', sessionId);
+}
+
+// Connect to the server. This connects as soon as the script loads.
+const socket = io(API_BASE_URL);
+let messagesContainer; // Will be defined in DOMContentLoaded
+
+// Helper to append a message to the chat window
+const appendMessage = (msg, sender) => {
+    if (!messagesContainer) return; // Safety check
+   
+    const isUser = (sender === 'user');
+    const msgElement = document.createElement('div');
+    msgElement.style.padding = '8px';
+    msgElement.style.margin = '4px 0';
+    msgElement.style.borderRadius = '15px';
+    msgElement.style.maxWidth = '80%';
+    msgElement.style.wordWrap = 'break-word';
+  
+    if (isUser) {
+        msgElement.style.background = '#007bff';
+        msgElement.style.color = 'white';
+        msgElement.style.marginLeft = 'auto'; // Right-align user messages
+        msgElement.innerHTML = `<strong>You:</strong> ${msg}`;
+    } else {
+        msgElement.style.background = '#e9e9eb';
+        msgElement.style.color = '#333';
+        msgElement.innerHTML = `<strong>Support:</strong> ${msg}`;
+    }
+  
+    messagesContainer.appendChild(msgElement);
+    // Scroll to the latest message
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+};
+
+// --- Socket Event Handlers (Run immediately upon connection) ---
+
+socket.on('connect', () => {
+    console.log('Chat connected with session:', sessionId);
+  
+    // 1. Join the unique room (the sessionId)
+    socket.emit('join session', sessionId);
+
+    // 2. Request history
+    socket.emit('load history', sessionId);
+});
+
+socket.on('chat history', (history) => {
+    // Clear existing messages only if the container is ready
+    if (messagesContainer) {
+        messagesContainer.innerHTML = '';
+        history.forEach(msg => {
+            appendMessage(msg.message, msg.senderType);
+        });
+        // Add a welcome message if no history
+        if (history.length === 0) {
+            appendMessage("Welcome! How can we help you today?", "admin");
+        }
+    }
+});
+
+socket.on('chat message', (msg) => {
+    if (msg.sessionId === sessionId) {
+        appendMessage(msg.message, msg.senderType);
+    }
+});
+
+
+// =========================================================
+// I. DATA MAPPING AND HTML GENERATION FUNCTIONS
+// =========================================================
+
+/**
+* Maps raw data from the server into a standard shipment object.
+*/
+const parcel = (raw) => {
+    // Determine the last status and location from the history array
+    const lastStatus = raw.statusHistory && raw.statusHistory.length > 0
+        ? raw.statusHistory[raw.statusHistory.length - 1]
+        : { status: "Pending", date: raw.createdAt, location: raw.terminal };
+
+    return {
+        tracking: raw.trackingNumber,
+        status: lastStatus.status || "Pending",
+        last_update: lastStatus.date || raw.updatedAt || new Date(),
+        origin: raw.senderAddress || "Not Provided",
+        destination: raw.receiverAddress || "Not Provided",
+        recipient: raw.receiverName || "Not Provided",
+        history: raw.statusHistory || [],
+        eta: raw.expectedDeliveryDate ? new Date(raw.expectedDeliveryDate).toDateString() : "Not Available",
+        currentLocation: lastStatus.location || raw.terminal || "Unknown Location"
+    };
+};
+
+// HTML GENERATION (Map section removed)
+const generateModernTrackingHTML = (shipment) => {
+    // 🎨 NEW COLOR MAPPING FOR STATUS
+    let color, emoji;
+    switch (shipment.status) {
+        case "Pending":
+            color = '#ffc107'; // Amber/Yellow
+            emoji = '🟡';
+            break;
+        case "Hold":
+            color = '#dc3545'; // Red
+            emoji = '🛑';
+            break;
+        case "Delivered":
+            color = '#28a745'; // Green
+            emoji = '✅';
+            break;
+        default: // In Transit, Arrived at Facility, Out for Delivery
+            color = '#007bff'; // Blue (Standard In Transit)
+            emoji = '🔵';
+            break;
+    }
+  
+    // Status progress stages
+    const stages = [
+        "Pending",
+        "In Transit",
+        "Arrived at Facility",
+        "Out for Delivery",
+        "Delivered"
+    ];
+
+    // Determine current stage index
+    const currentStage = stages.indexOf(shipment.status) !== -1
+        ? stages.indexOf(shipment.status)
+        : -1;
+
+    // Define CSS for animations
+    const animationStyle = `
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tracking-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 ${color}40; }
+            70% { box-shadow: 0 0 0 10px ${color}00; }
+            100% { box-shadow: 0 0 0 0 ${color}00; }
+        }
+    `;
+
+    // PROGRESS BAR HTML
+    const progressBar = `
+        <div style="display:flex; justify-content:space-between; margin:20px 0;">
+            ${stages.map((stage, i) => `
+                <div style="text-align:center; width:20%;">
+                    <div style="
+                        width: 22px;
+                        height: 22px;
+                        border-radius:50%;
+                        background: ${i <= currentStage ? '#28a745' : '#d6d6d6'};
+                        margin: 0 auto;
+                        position: relative;
+                    "></div>
+                    ${i < stages.length - 1 ? `
+                        <div style="
+                            width: 100%;
+                            height: 4px;
+                            background: ${i < currentStage ? '#28a745' : '#d6d6d6'};
+                            margin: -12px auto 0 auto;
+                        "></div>
+                    ` : ""}
+                    <p style="margin-top:10px; font-size: 12px; color: #555;">${stage}</p>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    // TIMELINE HTML
+    const timelineHTML = shipment.history
+        .map((item, index) => {
+            const statusColor = (item.status === "Pending" ? '#ffc107' : (item.status === "Hold" ? '#dc3545' : (item.status === "Delivered" ? '#28a745' : '#007bff')));
+          
+            const pulseStyle = (index === 0 && shipment.status !== "Delivered" && shipment.status !== "Hold")
+                ? `animation: pulse 1.5s infinite;`
+                : '';
+
+            return `
+                <div style="display:flex; margin-bottom:20px;">
+                    <div style="width:30px; display:flex; flex-direction:column; align-items:center;">
+                        <div style="
+                            width: 14px;
+                            height: 14px;
+                            background:${statusColor};
+                            border-radius:50%;
+                            border:3px solid ${statusColor};
+                            ${pulseStyle}
+                        "></div>
+                        ${index !== shipment.history.length - 1 ? `
+                            <div style="width:3px; background:#ccc; height:40px; margin-top:4px;"></div>
+                        `: ""}
+                    </div>
+
+                    <div style="flex:1;">
+                        <h4 style="margin:0; font-size:16px; color:#333;">${item.status}</h4>
+                        <p style="margin:0; font-size:14px; color:#555;">
+                            ${item.location || "Unknown location"}
+                        </p>
+                        <p style="margin:0; font-size:12px; color:#777;">
+                            ${new Date(item.date).toLocaleString()}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+    // Special Alert for Hold Status
+    const holdAlert = shipment.status === "Hold" ? `
+        <div class="alert alert-danger text-center" style="margin-bottom:20px; font-weight:bold;">
+            🛑 Shipment is on HOLD. Please contact customer service for updates.
+        </div>
+    ` : '';
+
+
+    // MAIN CARD RETURN
+    return `
+        <style>${animationStyle}</style>
+        <div class="tracking-card" style="
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid #e6e6e6;
+            border-radius: 10px;
+            padding: 25px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+        ">
+            <h3 style="font-size:22px; font-weight:bold; margin-bottom:10px; color:#2C3E50;">
+                Shipment Tracking Overview ${emoji}
+            </h3>
+          
+            ${holdAlert}
+            <div style="font-size:14px; color:#777; margin-bottom:20px;">
+                Last Updated: <strong>${new Date(shipment.last_update).toLocaleString()}</strong>
+            </div>
+
+            <div style="margin-bottom:25px;">
+                <p style="margin:0; font-size:14px; color:#999;">Tracking Number</p>
+                <p style="margin:0; font-size:22px; font-weight:bold;">${shipment.tracking}</p>
+            </div>
+
+            ${progressBar}
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                background:#f8f9fa;
+                padding:15px;
+                border-radius:8px;
+                margin-bottom:20px;
+            ">
+                <div style="width:48%;">
+                    <p style="margin:0; font-size:14px; color:#999;">Origin</p>
+                    <p style="margin:0; font-size:16px; font-weight:bold;">${shipment.origin}</p>
+                </div>
+                <div style="width:48%;">
+                    <p style="margin:0; font-size:14px; color:#999;">Destination</p>
+                    <p style="margin:0; font-size:16px; font-weight:bold;">${shipment.destination}</p>
+                </div>
+            </div>
+
+            <div style="
+                background: ${shipment.status === 'Delivered' ? '#e8f5e9' : (shipment.status === 'Hold' ? '#f8d7da' : '#eaf4ff')};
+                border-left:5px solid ${color};
+                padding:15px;
+                margin-bottom:25px;
+                border-radius:5px;
+            ">
+                <p style="margin:0; font-size:14px; color:#444;">
+                    Current Status:
+                </p>
+                <p style="margin:0; font-size:18px; font-weight:bold; color:${color};">
+                    ${shipment.status} ${shipment.status === 'Delivered' ? '✅' : ''}
+                </p>
+            </div>
+
+            <h4 style="font-size:18px; margin-top:20px; margin-bottom:10px;">
+                Shipment Timeline
+            </h4>
+            <div>${timelineHTML}</div>
+
+        </div>
+    `;
+};
+
+
+// =========================================================
+// II. EXECUTION LOGIC (DOMContentLoaded)
+// =========================================================
+
+document.addEventListener("DOMContentLoaded", () => {
+    // --- A. TRACKING FORM LOGIC ---
+    const form = document.getElementById("quickTrackForm");
+    const input = document.getElementById("trackingInput");
+    const resultsSection = document.getElementById("trackingResultsSection");
+    const resultContainer = document.getElementById("trackingResultContainer");
+    const closeTrackingBtn = document.getElementById('closeTrackingBtn');
+
+    // Handle closing the results section
+    closeTrackingBtn.addEventListener('click', () => {
+        resultsSection.style.display = "none";
+        closeTrackingBtn.style.display = "none";
+    });
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const trackingNumber = input.value.trim();
+        if (!trackingNumber) return;
+
+        resultsSection.style.display = "block";
+        closeTrackingBtn.style.display = "none";
+        resultContainer.innerHTML = `<p class="text-center text-secondary">Fetching details for ${trackingNumber}...</p>`;
+        resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+        let parcelData;
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/parcels/${trackingNumber}`, {
+                method: 'GET',
+                headers: {
+                    'ngrok-skip-browser-warning': 'true'
+                }
+            });
+         
+            if (!res.ok) {
+                throw new Error("Shipment not found on server");
+            }
+         
+            const data = await res.json();
+            const rawParcel = data.parcel || data;
+         
+            parcelData = parcel(rawParcel);
+
+            resultContainer.innerHTML = generateModernTrackingHTML(parcelData);
+            closeTrackingBtn.style.display = "block";
+
+        } catch (err) {
+            console.error("Tracking Error:", err);
+            closeTrackingBtn.style.display = "block";
+            resultContainer.innerHTML = `
+                <div class="alert alert-danger text-center" role="alert" style="max-width: 600px; margin: 0 auto;">
+                    <h4 class="alert-heading">Tracking ID Not Found</h4>
+                    <p>We could not locate shipment <strong>${trackingNumber}</strong> in our system.</p>
+                    <hr>
+                    <p class="mb-0">Please double-check the number or contact customer support.</p>
+                </div>
+            `;
+        }
+    });
+
+    // --- B. CHAT UI LOGIC ---
+   
+    // Define the chat container globally inside DOMContentLoaded
+    messagesContainer = document.getElementById('messages-container');
+   
+    const chatToggleBtn = document.getElementById('chat-toggle-btn');
+    const chatWindow = document.getElementById('chat-window');
+    const chatCloseBtn = document.getElementById('chat-close-btn');
+    const chatInput = document.getElementById('chat-input');
+    const chatSendBtn = document.getElementById('chat-send-btn');
+
+    // Toggle visibility
+    if (chatToggleBtn && chatWindow) {
+        chatToggleBtn.addEventListener('click', () => {
+            chatWindow.style.display = chatWindow.style.display === 'none' ? 'flex' : 'none';
+            if (chatWindow.style.display === 'flex' && messagesContainer) {
+                 messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                 // ✨ NEW LINE: Stop the bounce animation when opened
+                 chatToggleBtn.style.animation = 'none';
+            } else {
+                 // Restart the bounce animation when closed
+                 chatToggleBtn.style.animation = 'bounce 2s infinite 3s';
+            }
+        });
+       
+        chatCloseBtn.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+            // Restart the bounce animation when closed
+            chatToggleBtn.style.animation = 'bounce 2s infinite 3s';
+        });
+       
+        // Send Message Function
+        const sendMessage = () => {
+            const message = chatInput.value.trim();
+            if (message) {
+                const messageData = {
+                    sessionId: sessionId,
+                    senderType: 'user',
+                    message: message
+                };
+
+                // Emit the message to the server
+                socket.emit('chat message', messageData);
+
+                // Clear input
+                chatInput.value = '';
+
+                // Optional: Simple Rule-Based Bot Response
+                if (message.toLowerCase().includes('track') || message.toLowerCase().includes('status')) {
+                    setTimeout(() => {
+                        const botResponse = {
+                            sessionId: sessionId,
+                            senderType: 'admin',
+                            message: "Please use the tracking input box at the top of the page for real-time status updates. If you need a live agent, please wait."
+                        };
+                        socket.emit('chat message', botResponse);
+                    }, 1000);
+                }
+            }
+        };
+
+        chatSendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    }
+});
+</script>
+  </body>
+</html>

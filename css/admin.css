@@ -1,0 +1,234 @@
+/*
+|--------------------------------------------------------------------------
+| FirstLight ADMIN DASHBOARD CSS (Sidebar Layout)
+|--------------------------------------------------------------------------
+*/
+
+/* =================== BRAND COLOR OVERRIDE (text-warning) =================== */
+/* Bootstrap's .text-warning defaults to yellow. Scoped to decorative brand
+   accents (sidebar logo/user, section headings) only — NOT the plain
+   .text-warning used in the shipment table to color the "Pending" status,
+   which should stay semantically distinct from "Delivered" (text-success). */
+#sidebar .text-warning,
+h2.text-warning,
+h4.text-warning {
+    color: #4CB944 !important;
+}
+/* =================== BRAND COLOR OVERRIDE END =================== */
+
+/* Global Setup */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    /* Essential for full-screen layout */
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+/* 1. Sidebar Styling (Desktop Default) */
+#sidebar {
+    width: 250px; /* Fixed width for the sidebar */
+    height: 100vh; /* Full viewport height */
+    position: fixed; /* Keep it in place */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Above everything else */
+    background: #212529 !important; /* Dark background */
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out; /* For mobile slide-out effect */
+}
+
+#sidebar .nav-link {
+    font-weight: 500;
+    color: #ccc;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active {
+    background-color: #343a40; /* Slightly lighter dark on hover/active */
+    color: #4CB944 !important; /* Brand green accent */
+}
+
+/* 2. Main Content Area (Desktop Default) */
+#main-content {
+    /* Push content away from the fixed sidebar */
+    margin-left: 250px;
+    /* Allow main content to scroll independently */
+    width: calc(100% - 250px);
+    overflow-y: auto;
+    /* Set min-height to ensure content always covers the screen height */
+    min-height: 100vh;
+}
+
+/* Dashboard Sections Management */
+.dashboard-section {
+    display: none; /* Hide all sections by default */
+    padding-bottom: 50px; /* Add space at the bottom */
+}
+
+.dashboard-section.active {
+    display: block; /* Show only the active section */
+}
+
+/* 3. General Styling & Overrides */
+
+h2 {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px !important;
+}
+
+/* Parcel Management Tabs */
+#adminTabContent {
+    background: #ffffff !important;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Form Styles */
+#shipmentForm input, #shipmentForm textarea,
+#updateStatusForm input, #updateStatusForm select {
+    border-radius: 6px;
+    padding: 10px;
+}
+
+/* Hide the old top navbar just in case */
+.navbar {
+    display: none !important;
+}
+
+/* Chat Layout Fixes (Desktop/Tablet) */
+/* Apply the desired height for desktop view using the new class */
+.chat-container-flex {
+    height: 60vh;
+}
+#admin-messages-container {
+    height: auto !important;
+}
+.btn-warning {
+    background-color: #4CB944 !important;
+    border-color: #4CB944 !important;
+    color: #333 !important;
+}
+.btn-outline-warning {
+    color: #4CB944;
+    border-color: #4CB944;
+}
+.btn-outline-warning:hover {
+    background-color: #4CB944;
+    color: #333 !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. MOBILE RESPONSIVE LAYOUT (<= 991.98px) */
+/* ------------------------------------------------------------------ */
+
+/* Hamburger menu toggle button (hidden on desktop) */
+.mobile-toggle {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    /* Show the toggle button on mobile */
+    .mobile-toggle {
+        display: block;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1010;
+        background: #4CB944;
+        color: #212529;
+        border: none;
+        border-radius: 5px;
+        padding: 8px 12px;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+   
+    /* Sidebar */
+    #sidebar {
+        transform: translateX(-250px);
+        height: 100%;
+        position: absolute;
+    }
+   
+    /* Class applied by JS to show the sidebar */
+    #sidebar.active {
+        transform: translateX(0);
+    }
+
+    /* Main Content */
+    #main-content {
+        width: 100%;
+        margin-left: 0;
+        padding-top: 60px !important;
+    }
+   
+    /* Hide non-essential sidebar text */
+    #sidebar .fs-5, #dropdownUser1 strong {
+        display: none;
+    }
+    #sidebar hr {
+        margin: 5px 0;
+    }
+
+    /* --- CRITICAL FIXES FOR MANAGEMENT HUB ALIGNMENT --- */
+   
+    /* Shipment List Table Fix: Makes table horizontally scrollable */
+    #list .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+   
+    /* 1. Force Chat Container to Stack */
+    .chat-container-flex {
+        height: auto !important; /* Remove fixed height */
+        flex-direction: column !important; /* Force vertical stacking */
+        display: flex !important; /* Ensure it remains a flex container */
+    }
+
+    /* 2. Active Chats List (Top Section on Mobile) */
+    #messages .p-3.border-end {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px solid #ddd;
+        /* Give it a defined height */
+        height: 250px !important;
+        flex-shrink: 0 !important; /* Prevent it from shrinking too much */
+    }
+   
+    /* Fix the inner chat list height for scrolling */
+    #active-chats-list {
+        height: 170px !important;
+        padding-bottom: 10px;
+    }
+
+    /* 3. Chat Window (Bottom Section on Mobile) */
+    #messages .p-3.d-flex.flex-column.flex-grow-1 {
+        width: 100% !important;
+        min-height: 400px;
+        flex-grow: 1 !important; /* Allow it to take up available space */
+    }
+   
+    /* Ensure chat messages container scrolls correctly within the smaller viewport */
+    #admin-messages-container {
+        height: 300px !important; /* Set a fixed height for mobile chat history */
+    }
+
+    /* Form input margins for better spacing on mobile */
+    #shipmentForm .col-md-6 {
+        padding-bottom: 15px;
+    }
+       /* CRITICAL FIX: Ensure Delete Icon Column is Visible on Mobile */
+    .action-cell {
+        width: 60px !important;
+        min-width: 60px !important;
+        white-space: nowrap;
+        display: table-cell !important;
+    }
+}
+
