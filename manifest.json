@@ -2,7 +2,7 @@
   "name": "FirstLight Admin Dashboard",
   "short_name": "SwiftAdmin",
   "description": "Administrative panel for FirstLight logistics tracking.",
-  "start_url": "/admin",
+  "start_url": "/admin.html",
   "display": "standalone",
   "background_color": "#212529",
   "theme_color": "#FFC107",
